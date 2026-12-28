@@ -21,7 +21,7 @@ npm start          # serve ./out locally
 
 ## Configure
 
-Copy `.env.example` to `.env.local`. `NEXT_PUBLIC_SITE_URL` defaults to https://balaji-benchmark-consultants-bbmc.onrender.com; set it if the domain changes. It drives canonical URLs, the sitemap and structured data.
+Copy `.env.example` to `.env.local`. `NEXT_PUBLIC_SITE_URL` defaults to https://bbmcconsultants.com (the old https://balaji-benchmark-consultants-bbmc.onrender.com address forwards there); set it if the domain changes. It drives canonical URLs, the sitemap and structured data.
 
 ## Where things live
 

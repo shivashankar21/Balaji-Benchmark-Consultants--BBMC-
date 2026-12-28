@@ -46,6 +46,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Enables scroll-reveal styles only when JS runs, so content is never hidden without JS */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* The old Render address can't send a server redirect, so send visitors (and Google) on to the real domain. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(/\\.onrender\\.com$/.test(location.hostname)){location.replace(${JSON.stringify(SITE_URL)}+location.pathname+location.search+location.hash)}`,
+          }}
+        />
       </head>
       <body className="pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
         <Header />
