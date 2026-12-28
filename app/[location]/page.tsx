@@ -240,6 +240,31 @@ export default async function LocationPage({ params }: Props) {
         </section>
       )}
 
+      {/* ---------- BBMC's past work in this area ---------- */}
+      {work.length > 0 && (
+        <section id="our-work" className="scroll-mt-24 border-t border-line py-20 lg:py-24">
+          <Container>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">Our work in {name}</p>
+            <AreaGallery
+              items={work}
+              title={workTitle}
+              disclaimer={elevationDisclaimer(workWhere)}
+              showArea={workShowArea}
+            />
+            <JsonLd
+              data={{
+                "@context": "https://schema.org",
+                "@type": "ImageGallery",
+                name: workTitle,
+                url: `${SITE_URL}/${l.slug}#our-work`,
+                author: { "@id": `${SITE_URL}/#business` },
+                image: work.map((e) => ({ "@type": "ImageObject", contentUrl: `${SITE_URL}${e.image}`, name: `${e.kind}, ${e.area}`, description: e.alt, contentLocation: `${e.area}, Hyderabad` })),
+              }}
+            />
+          </Container>
+        </section>
+      )}
+
       {/* ---------- Civil engineers, vastu consultants & interior designers ---------- */}
       <section className="pb-20 lg:pb-24">
         <Container>
@@ -307,31 +332,6 @@ export default async function LocationPage({ params }: Props) {
           </ul>
         </Container>
       </section>
-
-      {/* ---------- BBMC's past work in this area ---------- */}
-      {work.length > 0 && (
-        <section id="our-work" className="scroll-mt-24 border-t border-line py-20 lg:py-24">
-          <Container>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">Our work in {name}</p>
-            <AreaGallery
-              items={work}
-              title={workTitle}
-              disclaimer={elevationDisclaimer(workWhere)}
-              showArea={workShowArea}
-            />
-            <JsonLd
-              data={{
-                "@context": "https://schema.org",
-                "@type": "ImageGallery",
-                name: workTitle,
-                url: `${SITE_URL}/${l.slug}#our-work`,
-                author: { "@id": `${SITE_URL}/#business` },
-                image: work.map((e) => ({ "@type": "ImageObject", contentUrl: `${SITE_URL}${e.image}`, name: `${e.kind}, ${e.area}`, description: e.alt, contentLocation: `${e.area}, Hyderabad` })),
-              }}
-            />
-          </Container>
-        </section>
-      )}
 
       <section className="py-20 lg:py-24"><Container><Portfolio /></Container></section>
 
