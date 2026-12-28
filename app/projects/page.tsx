@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { defaultOgImage } from "@/content/site";
 import PageHero from "@/components/PageHero";
+import AreaGallery from "@/components/AreaGallery";
 import Portfolio from "@/components/Portfolio";
 import { JsonLd } from "@/components/seo";
 import { Container, CtaBand, ProseSection } from "@/components/ui";
+import { areaList, elevationDisclaimer, elevationGroups, elevations } from "@/content/elevations";
 import { interiors, projects } from "@/content/home";
 import { SITE_URL } from "@/content/site";
 
@@ -22,6 +24,27 @@ export default function ProjectsPage() {
         <p>1500+ projects delivered since 1995, from independent homes and villas to residential towers, commercial complexes and convention halls.</p>
       </PageHero>
       <section className="py-20"><Container><Portfolio showAll /></Container></section>
+      <section id="our-work" className="scroll-mt-24 border-t border-line py-20 lg:py-24">
+        <Container>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">Our work across Hyderabad</p>
+          <h2 className="text-3xl font-bold leading-tight text-ink sm:text-4xl">Where BBMC has worked</h2>
+          <p className="mt-4 max-w-3xl leading-relaxed text-ink-60">
+            {elevations.length} 3D elevations and project photos from our past work, grouped by area: from Boduppal and Uppal to Nagaram, ECIL, Medipally, Ghatkesar and Sainikpuri.
+          </p>
+          <div className="mt-14 space-y-20">
+            {elevationGroups.map(({ group, items }) => (
+              <AreaGallery
+                key={group}
+                items={items}
+                title={group}
+                headingLevel={3}
+                showArea
+                disclaimer={elevationDisclaimer(group === "Boduppal & Uppal" ? "Boduppal, Uppal and nearby areas" : group === "Other projects" ? "Hyderabad" : areaList(items))}
+              />
+            ))}
+          </div>
+        </Container>
+      </section>
       <ProseSection
         muted
         title="Three decades of building across Telangana"
@@ -44,7 +67,10 @@ export default function ProjectsPage() {
           name: "BBMC Projects",
           url: `${SITE_URL}/projects`,
           author: { "@id": `${SITE_URL}/#business` },
-          image: [...projects, ...interiors].map((p) => ({ "@type": "ImageObject", contentUrl: `${SITE_URL}${p.image}`, name: p.title, description: p.alt })),
+          image: [
+            ...[...projects, ...interiors].map((p) => ({ "@type": "ImageObject", contentUrl: `${SITE_URL}${p.image}`, name: p.title, description: p.alt })),
+            ...elevations.map((e) => ({ "@type": "ImageObject", contentUrl: `${SITE_URL}${e.image}`, name: `${e.kind}, ${e.area}`, description: e.alt })),
+          ],
         }}
       />
     </>

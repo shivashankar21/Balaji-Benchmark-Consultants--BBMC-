@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
 import { nav, site } from "@/content/site";
+import AnniversaryBanner from "./AnniversaryBanner";
 
 export default function Header() {
   const pathname = usePathname();
@@ -31,6 +32,7 @@ export default function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:bg-white focus:px-3 focus:py-2">
         Skip to content
       </a>
+      <AnniversaryBanner />
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="BBMC – Balaji Benchmark Consultants, home">
           <Image quality={90} src={site.logoSmall} alt="BBMC Logo" width={240} height={179} priority sizes="80px" className="h-13 w-auto" />

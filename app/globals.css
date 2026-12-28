@@ -24,8 +24,14 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Height of the 30-years anniversary strip above the header; 0 once a visitor closes it. */
+:root { --banner-h: 2.25rem; }
+html.banner-closed { --banner-h: 0px; }
+main#main { padding-top: var(--banner-h); }
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--banner-h);
   -webkit-text-size-adjust: 100%;
 }
 

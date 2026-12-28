@@ -4,13 +4,15 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, MapPin, Phone } from "lucide-react";
 import FaqList from "@/components/FaqList";
+import AreaGallery from "@/components/AreaGallery";
 import Portfolio from "@/components/Portfolio";
-import { Breadcrumbs } from "@/components/seo";
+import { Breadcrumbs, JsonLd } from "@/components/seo";
 import { WhatsAppIcon } from "@/components/icons";
 import { Container, CtaBand } from "@/components/ui";
 import { areaHref, getLocation, locations } from "@/content/locations";
 import { services } from "@/content/services";
-import { defaultOgImage, site, whatsappLink } from "@/content/site";
+import { areaList, elevationDisclaimer, elevationsForPage } from "@/content/elevations";
+import { defaultOgImage, SITE_URL, site, whatsappLink } from "@/content/site";
 
 type Props = { params: Promise<{ location: string }> };
 
@@ -123,6 +125,11 @@ export default async function LocationPage({ params }: Props) {
   const groups = searchGroups(name);
   const linkedAreas = l.areas?.filter((a) => areaHref(a, l.slug) !== `/${l.slug}`) ?? [];
   const otherAreas = l.areas?.filter((a) => !linkedAreas.includes(a)) ?? [];
+  const work = elevationsForPage(l.slug);
+  const sharedBodUppal = l.slug === "architects-in-boduppal" || l.slug === "architects-in-uppal";
+  const workWhere = sharedBodUppal ? "Boduppal, Uppal and nearby areas" : areaList(work);
+  const workTitle = sharedBodUppal ? "BBMC projects in Boduppal & Uppal" : `BBMC projects in ${workWhere}`;
+  const workShowArea = sharedBodUppal || Boolean(l.areas) || new Set(work.map((e) => e.area)).size > 1 || work[0]?.area !== name;
 
   return (
     <>
@@ -300,6 +307,31 @@ export default async function LocationPage({ params }: Props) {
           </ul>
         </Container>
       </section>
+
+      {/* ---------- BBMC's past work in this area ---------- */}
+      {work.length > 0 && (
+        <section id="our-work" className="scroll-mt-24 border-t border-line py-20 lg:py-24">
+          <Container>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">Our work in {name}</p>
+            <AreaGallery
+              items={work}
+              title={workTitle}
+              disclaimer={elevationDisclaimer(workWhere)}
+              showArea={workShowArea}
+            />
+            <JsonLd
+              data={{
+                "@context": "https://schema.org",
+                "@type": "ImageGallery",
+                name: workTitle,
+                url: `${SITE_URL}/${l.slug}#our-work`,
+                author: { "@id": `${SITE_URL}/#business` },
+                image: work.map((e) => ({ "@type": "ImageObject", contentUrl: `${SITE_URL}${e.image}`, name: `${e.kind}, ${e.area}`, description: e.alt, contentLocation: `${e.area}, Hyderabad` })),
+              }}
+            />
+          </Container>
+        </section>
+      )}
 
       <section className="py-20 lg:py-24"><Container><Portfolio /></Container></section>
 
